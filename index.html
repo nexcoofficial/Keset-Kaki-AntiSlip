@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keset Kaki AntiSlip - Promo Spesial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .strikethrough {
+            position: relative;
+            display: inline-block;
+        }
+        .strikethrough::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 2px;
+            background: #ef4444;
+            transform: rotate(-10deg);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .variant-active {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+        .sticky-order {
+            position: sticky;
+            top: 20px;
+            z-index: 40;
+        }
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">Keset AntiSlip Premium</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <span class="text-sm text-gray-600">Gratis Ongkir Area Jabodetabek</span>
+                    <i class="fas fa-truck text-green-600"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <!-- Product Gallery & Variants -->
+            <div class="lg:col-span-3">
+                <!-- Main Image Display -->
+                <div class="bg-white rounded-2xl shadow-xl p-4 mb-6">
+                    <div class="relative overflow-hidden rounded-xl">
+                        <img id="mainImage" 
+                             src="https://5.imimg.com/data5/ANDROID/Default/2022/7/QM/SS/VK/113317636/product-jpeg-1000x1000.jpg" 
+                             alt="Keset Kaki AntiSlip" 
+                             class="w-full h-96 lg:h-[500px] object-contain fade-in">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            <i class="fas fa-fire mr-1"></i>HOT DEAL
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnail Gallery -->
+                    <div class="grid grid-cols-5 gap-2 mt-4">
+                        <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/QM/SS/VK/113317636/product-jpeg-1000x1000.jpg" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer border-2 border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkd-m8r3onb7xvk2b0.webp" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkc-m8r3onb8g4uqe5.webp" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-m8r3onb8dbsy19.webp" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbka-m8r3onb80olu8a.webp" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-m9sma6ort6pf02.webp" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7ra0p-mb7slpdjtfnc73.webp" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/FU/CT/MF/113317636/product-jpeg-1000x1000.jpg" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/MZ/ZC/WO/113317636/product-jpeg-1000x1000.jpg" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                        <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/KZ/RQ/DN/113317636/product-jpeg-1000x1000.jpg" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
+                             onclick="changeImage(this.src)">
+                    </div>
+                </div>
+
+                <!-- Variants Section -->
+                <div class="bg-white rounded-2xl shadow-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-palette mr-2 text-blue-600"></i>Pilih Varian & Desain
+                    </h3>
+                    
+                    <!-- T Series -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-gray-700 mb-3">Series T (Modern)</h4>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
+                            <button onclick="selectVariant('T1', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mab6k0q7fdgadc@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="T1">
+                                <span class="text-xs mt-1 block">T1</span>
+                            </button>
+                            <button onclick="selectVariant('T2', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mab6k0q7gs0qca@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="T2">
+                                <span class="text-xs mt-1 block">T2</span>
+                            </button>
+                            <button onclick="selectVariant('T3', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk2-mab6k0q7i6l614@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="T3">
+                                <span class="text-xs mt-1 block">T3</span>
+                            </button>
+                            <button onclick="selectVariant('T4', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-mab6k0q7jl5mda@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="T4">
+                                <span class="text-xs mt-1 block">T4</span>
+                            </button>
+                            <button onclick="selectVariant('T5', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mab6pt0etqkk0a@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="T5">
+                                <span class="text-xs mt-1 block">T5</span>
+                            </button>
+                            <button onclick="selectVariant('T6', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbke-mab6k0q7nsuy2b@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="T6">
+                                <span class="text-xs mt-1 block">T6</span>
+                            </button>
+                            <button onclick="selectVariant('T7', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk7-mab6pt0eqxfoa6@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="T7">
+                                <span class="text-xs mt-1 block">T7</span>
+                            </button>
+                            <button onclick="selectVariant('T8', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-mab6k0q7p7fedf@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="T8">
+                                <span class="text-xs mt-1 block">T8</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- X Series -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-gray-700 mb-3">Series X (Elegant)</h4>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
+                            <button onclick="selectVariant('X1', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk0-mamkqjlmmjxn02@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="X1">
+                                <span class="text-xs mt-1 block">X1</span>
+                            </button>
+                            <button onclick="selectVariant('X2', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mamkqjlmnyi3f8@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="X2">
+                                <span class="text-xs mt-1 block">X2</span>
+                            </button>
+                            <button onclick="selectVariant('X3', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mamkqjlmpd2jeb@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="X3">
+                                <span class="text-xs mt-1 block">X3</span>
+                            </button>
+                            <button onclick="selectVariant('X4', this)" 
+                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk2-mamkqjlmqrmz5d@resize_w450_nl.webp" 
+                                     class="w-full h-16 object-cover rounded" alt="X4">
+                                <span class="text-xs mt-1 block">X4</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="showAllVariants()" 
+                                class="text-blue-600 hover:text-blue-800 font-semibold underline">
+                            <i class="fas fa-eye mr-1"></i>Lihat Semua Varian (45+ Desain)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Form Section -->
+            <div class="lg:col-span-2">
+                <div class="sticky-order">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 mb-4">
+                        <div class="mb-4">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Keset Kaki AntiSlip Premium</h2>
+                            <p class="text-gray-600">Anti slip • Anti air • Mudah dibersihkan • Tahan lama</p>
+                        </div>
+
+                        <div class="mb-6">
+                            <div class="flex items-baseline space-x-3">
+                                <span class="text-3xl font-bold text-red-600">Rp 175.000</span>
+                                <span class="text-lg text-gray-500 strikethrough">Rp 250.000</span>
+                            </div>
+                            <div class="mt-2 flex items-center">
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm font-bold">
+                                    Hemat 30%
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-2">Varian Terpilih:</h4>
+                            <div id="selectedVariant" class="flex items-center space-x-2 p-3 bg-blue-50 rounded-lg">
+                                <img id="variantImage" 
+                                     src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mab6k0q7fdgadc@resize_w450_nl.webp" 
+                                     class="w-12 h-12 object-cover rounded" alt="Selected">
+                                <span id="variantName" class="font-medium">T1 - Modern Brown</span>
+                            </div>
+                        </div>
+
+                        <!-- Order Form Embed -->
+                        <div class="border-t pt-4">
+                            <!-- OrderOnline Embed Code - v8.0.4 -->
+                            <div class="ooef">
+                                <form class="orderonline-embed-form" data-username="mila" data-product-slug="keset-kaki-antislip" data-product-id="68a233813b4b1bd97b0b9136" id="oo-embed-form-keset-kaki-antislip-4577" data-origin="orderonline">
+                                    <div class="ooef-loader">
+                                        <style>.ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}@keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}@-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}.ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}.ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}.ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}@-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}@keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}</style>
+                                        <div aria-live="polite" role="status"><div>Loading...</div></div>
+                                    </div>
+                                </form>
+                            </div>
+                            <script>
+                                if (typeof xLogError != 'function') {
+                                    var xLogError = function (error) {
+                                        var req = new XMLHttpRequest();
+                                        var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
+                                        var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                                        req.open('POST', 'https://api.orderonline.id/log', true);
+                                        req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                                        req.send(params);
+                                    };
+                                }
+                                try {
+                                    if (typeof xEmbedScript != 'function') {
+                                        var xEmbedScript = function () {
+                                            !function(w, d, e, v, id, t, s) {
+                                                if (d.getElementById(id)) return;
+                                                t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                                s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+                                            }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
+                                        };
+                                    }
+                                    if (typeof xEmbedInit != 'function') {
+                                        var xEmbedInit = function (w, n) {
+                                            if (w.ooe) return;
+                                            n = w.ooe = function() {
+                                                n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                                            };
+                                            if (!w._ooe) w._ooe = n;
+                                            n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
+                                        };
+                                    }
+                                    xEmbedInit(window);
+                                    ooe('setup', 'redirect', 'https://mila.orderonline.id');
+                                    ooe('init', '5f1a7b8fa9bf807da24d83bb', '68a233813b4b1bd97b0b9136', '68a233813b4b1bd97b0b9137', 'oo-embed-form-keset-kaki-antislip-4577', {
+                                        "mode":"popup",
+                                        "action":"Klik untuk pemesanan",
+                                        "title":"Form Pemesanan",
+                                        "triggerPixel":true,
+                                        "triggerGtm":true
+                                    });
+                                    if (!window.jQuery) {
+                                        !function(w, d, e, v, id, t, s) {
+                                            if (d.getElementById(id)) return;
+                                            t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                            t.addEventListener('load', xEmbedScript);
+                                            s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+                                        }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+                                    } else {
+                                        xEmbedScript();
+                                    }
+                                } catch (e) {
+                                    xLogError(e); throw e;
+                                }
+                            </script>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6">
+                        <h3 class="text-lg font-bold mb-4">Keunggulan Produk</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-sm">Material premium anti slip</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-sm">Tahan air dan noda</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-sm">Mudah dibersihkan</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-sm">Ukuran 40x60cm - 45x75cm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="bg-white py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Mengapa Memilih Keset Kami?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 hover-scale">
+                    <i class="fas fa-shield-alt text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Anti Slip</h3>
+                    <p class="text-gray-600">Teknologi anti slip terbaru untuk keamanan keluarga Anda</p>
+                </div>
+                <div class="text-center p-6 hover-scale">
+                    <i class="fas fa-tint text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Water Resistant</h3>
+                    <p class="text-gray-600">Tahan terhadap air dan noda untuk kebersihan maksimal</p>
+                </div>
+                <div class="text-center p-6 hover-scale">
+                    <i class="fas fa-tools text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Easy Clean</h3>
+                    <p class="text-gray-600">Cukup sapu atau vacuum untuk membersihkan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Change main image
+        function changeImage(src) {
+            const mainImage = document.getElementById('mainImage');
+            mainImage.classList.remove('fade-in');
+            setTimeout(() => {
+                mainImage.src = src;
+                mainImage.classList.add('fade-in');
+            }, 50);
+        }
+
+        // Select variant
+        function selectVariant(variant, element) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.variant-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'variant-active');
+            });
+            
+            // Add active class to clicked button
+            element.classList.add('border-blue-500', 'variant-active');
+            
+            // Update selected variant display
+            const variantMap = {
+                'T1': { name: 'T1 - Modern Brown', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mab6k0q7fdgadc@resize_w450_nl.webp' },
+                'T2': { name: 'T2 - Classic Black', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mab6k0q7gs0qca@resize_w450_nl.webp' },
+                'T3': { name: 'T3 - Earth Tone', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk2-mab6k0q7i6l614@resize_w450_nl.webp' },
+                'X1': { name: 'X1 - Elegant Gray', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk0-mamkqjlmmjxn02@resize_w450_nl.webp' },
+                'X2': { name: 'X2 - Premium Blue', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mamkqjlmnyi3f8@resize_w450_nl.webp' },
+                'X3': { name: 'X3 - Luxury Gold', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mamkqjlmpd2jeb@resize_w450_nl.webp' }
+            };
+            
+            if (variantMap[variant]) {
+                document.getElementById('variantName').textContent = variantMap[variant].name;
+                document.getElementById('variantImage').src = variantMap[variant].img;
+            }
+        }
+
+        // Show all variants
+        function showAllVariants() {
+            alert('Semua varian tersedia! Silahkan scroll ke bawah untuk melihat lebih banyak pilihan desain.');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial active variant
+            const firstVariant = document.querySelector('.variant-btn');
+            if (firstVariant) {
+                firstVariant.classList.add('border-blue-500');
+            }
+        });
+    </script>
+</body>
+</html>
