@@ -3,422 +3,716 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keset Kaki AntiSlip - Promo Spesial</title>
+    <title>Keset Kaki AntiSlip - Premium Quality</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .strikethrough {
             position: relative;
             display: inline-block;
         }
-        .strikethrough::after {
-            content: '';
+        .strikethrough:before {
             position: absolute;
+            content: "";
             left: 0;
             top: 50%;
-            width: 100%;
-            height: 2px;
-            background: #ef4444;
+            right: 0;
+            border-top: 2px solid red;
             transform: rotate(-10deg);
         }
-        .fade-in {
-            animation: fadeIn 0.3s ease-in;
+        
+        .variant-thumbnail {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        .variant-active {
+        .variant-thumbnail:hover, .variant-thumbnail.active {
+            border-color: #3b82f6;
             transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
         }
-        .hover-scale {
-            transition: transform 0.2s ease;
+        
+        .gallery-thumbnail {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
         }
-        .hover-scale:hover {
-            transform: scale(1.02);
+        .gallery-thumbnail:hover, .gallery-thumbnail.active {
+            border-color: #3b82f6;
         }
-        .sticky-order {
-            position: sticky;
-            top: 20px;
-            z-index: 40;
+        
+        .product-gallery {
+            scrollbar-width: thin;
+            scrollbar-color: #3b82f6 #f1f1f1;
         }
-        .glass-effect {
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.9);
+        .product-gallery::-webkit-scrollbar {
+            height: 8px;
+        }
+        .product-gallery::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .product-gallery::-webkit-scrollbar-thumb {
+            background-color: #3b82f6;
+            border-radius: 20px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+<body class="font-sans bg-gray-50">
     <!-- Header -->
-    <header class="bg-white shadow-lg">
-        <div class="container mx-auto px-4 py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
-                    <h1 class="text-2xl font-bold text-gray-800">Keset AntiSlip Premium</h1>
-                </div>
-                <div class="hidden md:flex items-center space-x-4">
-                    <span class="text-sm text-gray-600">Gratis Ongkir Area Jabodetabek</span>
-                    <i class="fas fa-truck text-green-600"></i>
-                </div>
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-xl font-bold text-blue-600">KesetKaki<span class="text-gray-800">Shop</span></h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-gray-600 hover:text-blue-600">
+                    <i class="fas fa-home text-lg"></i>
+                </a>
+                <a href="#" class="text-gray-600 hover:text-blue-600">
+                    <i class="fas fa-shopping-cart text-lg"></i>
+                </a>
+                <a href="#" class="text-gray-600 hover:text-blue-600">
+                    <i class="fas fa-user text-lg"></i>
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="container mx-auto px-4 py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            <!-- Product Gallery & Variants -->
-            <div class="lg:col-span-3">
-                <!-- Main Image Display -->
-                <div class="bg-white rounded-2xl shadow-xl p-4 mb-6">
-                    <div class="relative overflow-hidden rounded-xl">
-                        <img id="mainImage" 
-                             src="https://5.imimg.com/data5/ANDROID/Default/2022/7/QM/SS/VK/113317636/product-jpeg-1000x1000.jpg" 
-                             alt="Keset Kaki AntiSlip" 
-                             class="w-full h-96 lg:h-[500px] object-contain fade-in">
-                        <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
-                            <i class="fas fa-fire mr-1"></i>HOT DEAL
-                        </div>
-                    </div>
-                    
-                    <!-- Thumbnail Gallery -->
-                    <div class="grid grid-cols-5 gap-2 mt-4">
-                        <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/QM/SS/VK/113317636/product-jpeg-1000x1000.jpg" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer border-2 border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkd-m8r3onb7xvk2b0.webp" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkc-m8r3onb8g4uqe5.webp" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-m8r3onb8dbsy19.webp" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbka-m8r3onb80olu8a.webp" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-m9sma6ort6pf02.webp" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7ra0p-mb7slpdjtfnc73.webp" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/FU/CT/MF/113317636/product-jpeg-1000x1000.jpg" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/MZ/ZC/WO/113317636/product-jpeg-1000x1000.jpg" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                        <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/KZ/RQ/DN/113317636/product-jpeg-1000x1000.jpg" 
-                             class="w-full h-20 object-cover rounded-lg cursor-pointer hover:border-2 hover:border-blue-500 hover:opacity-80 transition"
-                             onclick="changeImage(this.src)">
-                    </div>
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Product Gallery -->
+            <div class="lg:w-1/2">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden mb-4">
+                    <img id="main-image" src="https://5.imimg.com/data5/ANDROID/Default/2022/7/QM/SS/VK/113317636/product-jpeg-1000x1000.jpg" 
+                         alt="Keset Kaki AntiSlip" class="w-full h-auto object-cover">
                 </div>
-
-                <!-- Variants Section -->
-                <div class="bg-white rounded-2xl shadow-xl p-6">
-                    <h3 class="text-xl font-bold mb-4 flex items-center">
-                        <i class="fas fa-palette mr-2 text-blue-600"></i>Pilih Varian & Desain
-                    </h3>
-                    
-                    <!-- T Series -->
-                    <div class="mb-6">
-                        <h4 class="text-lg font-semibold text-gray-700 mb-3">Series T (Modern)</h4>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
-                            <button onclick="selectVariant('T1', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mab6k0q7fdgadc@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="T1">
-                                <span class="text-xs mt-1 block">T1</span>
-                            </button>
-                            <button onclick="selectVariant('T2', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mab6k0q7gs0qca@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="T2">
-                                <span class="text-xs mt-1 block">T2</span>
-                            </button>
-                            <button onclick="selectVariant('T3', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk2-mab6k0q7i6l614@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="T3">
-                                <span class="text-xs mt-1 block">T3</span>
-                            </button>
-                            <button onclick="selectVariant('T4', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-mab6k0q7jl5mda@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="T4">
-                                <span class="text-xs mt-1 block">T4</span>
-                            </button>
-                            <button onclick="selectVariant('T5', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mab6pt0etqkk0a@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="T5">
-                                <span class="text-xs mt-1 block">T5</span>
-                            </button>
-                            <button onclick="selectVariant('T6', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbke-mab6k0q7nsuy2b@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="T6">
-                                <span class="text-xs mt-1 block">T6</span>
-                            </button>
-                            <button onclick="selectVariant('T7', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk7-mab6pt0eqxfoa6@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="T7">
-                                <span class="text-xs mt-1 block">T7</span>
-                            </button>
-                            <button onclick="selectVariant('T8', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-mab6k0q7p7fedf@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="T8">
-                                <span class="text-xs mt-1 block">T8</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- X Series -->
-                    <div class="mb-6">
-                        <h4 class="text-lg font-semibold text-gray-700 mb-3">Series X (Elegant)</h4>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
-                            <button onclick="selectVariant('X1', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk0-mamkqjlmmjxn02@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="X1">
-                                <span class="text-xs mt-1 block">X1</span>
-                            </button>
-                            <button onclick="selectVariant('X2', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mamkqjlmnyi3f8@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="X2">
-                                <span class="text-xs mt-1 block">X2</span>
-                            </button>
-                            <button onclick="selectVariant('X3', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mamkqjlmpd2jeb@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="X3">
-                                <span class="text-xs mt-1 block">X3</span>
-                            </button>
-                            <button onclick="selectVariant('X4', this)" 
-                                    class="variant-btn p-2 border-2 rounded-lg hover:border-blue-500 transition-all duration-200">
-                                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk2-mamkqjlmqrmz5d@resize_w450_nl.webp" 
-                                     class="w-full h-16 object-cover rounded" alt="X4">
-                                <span class="text-xs mt-1 block">X4</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="text-center">
-                        <button onclick="showAllVariants()" 
-                                class="text-blue-600 hover:text-blue-800 font-semibold underline">
-                            <i class="fas fa-eye mr-1"></i>Lihat Semua Varian (45+ Desain)
-                        </button>
-                    </div>
+                
+                <div class="product-gallery bg-white rounded-lg shadow-md p-4 overflow-x-auto flex space-x-2">
+                    <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/QM/SS/VK/113317636/product-jpeg-1000x1000.jpg" 
+                         alt="Keset Kaki AntiSlip 1" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer active" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkd-m8r3onb7xvk2b0.webp" 
+                         alt="Keset Kaki AntiSlip 2" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkc-m8r3onb8g4uqe5.webp" 
+                         alt="Keset Kaki AntiSlip 3" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-m8r3onb8dbsy19.webp" 
+                         alt="Keset Kaki AntiSlip 4" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbka-m8r3onb80olu8a.webp" 
+                         alt="Keset Kaki AntiSlip 5" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-m9sma6ort6pf02.webp" 
+                         alt="Keset Kaki AntiSlip 6" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7ra0p-mb7slpdjtfnc73.webp" 
+                         alt="Keset Kaki AntiSlip 7" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/FU/CT/MF/113317636/product-jpeg-1000x1000.jpg" 
+                         alt="Keset Kaki AntiSlip 8" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/MZ/ZC/WO/113317636/product-jpeg-1000x1000.jpg" 
+                         alt="Keset Kaki AntiSlip 9" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
+                    <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/KZ/RQ/DN/113317636/product-jpeg-1000x1000.jpg" 
+                         alt="Keset Kaki AntiSlip 10" class="gallery-thumbnail w-16 h-16 object-cover rounded cursor-pointer" 
+                         onclick="changeMainImage(this)">
                 </div>
             </div>
-
-            <!-- Order Form Section -->
-            <div class="lg:col-span-2">
-                <div class="sticky-order">
-                    <div class="bg-white rounded-2xl shadow-xl p-6 mb-4">
-                        <div class="mb-4">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Keset Kaki AntiSlip Premium</h2>
-                            <p class="text-gray-600">Anti slip • Anti air • Mudah dibersihkan • Tahan lama</p>
+            
+            <!-- Product Info -->
+            <div class="lg:w-1/2">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h1 class="text-2xl font-bold text-gray-800 mb-2">Keset Kaki AntiSlip</h1>
+                    
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
                         </div>
-
-                        <div class="mb-6">
-                            <div class="flex items-baseline space-x-3">
-                                <span class="text-3xl font-bold text-red-600">Rp 175.000</span>
-                                <span class="text-lg text-gray-500 strikethrough">Rp 250.000</span>
+                        <span class="text-gray-600 text-sm">(128 ulasan)</span>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex items-center">
+                            <span class="text-3xl font-bold text-blue-600">Rp175.000</span>
+                            <span class="text-lg text-gray-500 ml-2 strikethrough">Rp250.000</span>
+                            <span class="bg-red-100 text-red-800 text-xs font-semibold ml-2 px-2 py-1 rounded">30% OFF</span>
+                        </div>
+                        <p class="text-green-600 text-sm mt-1 flex items-center">
+                            <i class="fas fa-check-circle mr-1"></i> Stok tersedia
+                        </p>
+                    </div>
+                    
+                    <!-- Variants Section -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Pilih Varian:</h3>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <div class="variant-item" data-variant="T1" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mab6k0q7fdgadc@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T1
+                                </button>
                             </div>
-                            <div class="mt-2 flex items-center">
-                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm font-bold">
-                                    Hemat 30%
-                                </span>
+                            <div class="variant-item" data-variant="T2" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mab6k0q7gs0qca@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T2
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T3" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk2-mab6k0q7i6l614@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T3
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T4" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-mab6k0q7jl5mda@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T4
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T5" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mab6pt0etqkk0a@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T5
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T6" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbke-mab6k0q7nsuy2b@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T6
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T7" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk7-mab6pt0eqxfoa6@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T7
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T8" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-mab6k0q7p7fedf@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T8
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T9" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbkc-mab6k0q7qlzu19@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T9
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T12" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbka-mab6pt0empqce5@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T12
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T13" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-mab6pt0eo4as6d@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T13
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="T14" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbkd-mab6pt0epiv8d4@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    T14
+                                </button>
                             </div>
                         </div>
-
-                        <div class="mb-6">
-                            <h4 class="font-semibold mb-2">Varian Terpilih:</h4>
-                            <div id="selectedVariant" class="flex items-center space-x-2 p-3 bg-blue-50 rounded-lg">
-                                <img id="variantImage" 
-                                     src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mab6k0q7fdgadc@resize_w450_nl.webp" 
-                                     class="w-12 h-12 object-cover rounded" alt="Selected">
-                                <span id="variantName" class="font-medium">T1 - Modern Brown</span>
+                        
+                        <div class="flex flex-wrap gap-2">
+                            <div class="variant-item" data-variant="X1" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk0-mamkqjlmmjxn02@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X1
+                                </button>
                             </div>
-                        </div>
-
-                        <!-- Order Form Embed -->
-                        <div class="border-t pt-4">
-                            <!-- OrderOnline Embed Code - v8.0.4 -->
-                            <div class="ooef">
-                                <form class="orderonline-embed-form" data-username="mila" data-product-slug="keset-kaki-antislip" data-product-id="68a233813b4b1bd97b0b9136" id="oo-embed-form-keset-kaki-antislip-4577" data-origin="orderonline">
-                                    <div class="ooef-loader">
-                                        <style>.ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}@keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}@-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}.ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}.ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}.ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}@-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}@keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}</style>
-                                        <div aria-live="polite" role="status"><div>Loading...</div></div>
-                                    </div>
-                                </form>
+                            <div class="variant-item" data-variant="X2" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mamkqjlmyi3f8@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X2
+                                </button>
                             </div>
-                            <script>
-                                if (typeof xLogError != 'function') {
-                                    var xLogError = function (error) {
-                                        var req = new XMLHttpRequest();
-                                        var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
-                                        var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
-                                        req.open('POST', 'https://api.orderonline.id/log', true);
-                                        req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
-                                        req.send(params);
-                                    };
-                                }
-                                try {
-                                    if (typeof xEmbedScript != 'function') {
-                                        var xEmbedScript = function () {
-                                            !function(w, d, e, v, id, t, s) {
-                                                if (d.getElementById(id)) return;
-                                                t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
-                                                s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-                                            }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
-                                        };
-                                    }
-                                    if (typeof xEmbedInit != 'function') {
-                                        var xEmbedInit = function (w, n) {
-                                            if (w.ooe) return;
-                                            n = w.ooe = function() {
-                                                n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-                                            };
-                                            if (!w._ooe) w._ooe = n;
-                                            n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
-                                        };
-                                    }
-                                    xEmbedInit(window);
-                                    ooe('setup', 'redirect', 'https://mila.orderonline.id');
-                                    ooe('init', '5f1a7b8fa9bf807da24d83bb', '68a233813b4b1bd97b0b9136', '68a233813b4b1bd97b0b9137', 'oo-embed-form-keset-kaki-antislip-4577', {
-                                        "mode":"popup",
-                                        "action":"Klik untuk pemesanan",
-                                        "title":"Form Pemesanan",
-                                        "triggerPixel":true,
-                                        "triggerGtm":true
-                                    });
-                                    if (!window.jQuery) {
-                                        !function(w, d, e, v, id, t, s) {
-                                            if (d.getElementById(id)) return;
-                                            t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
-                                            t.addEventListener('load', xEmbedScript);
-                                            s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-                                        }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
-                                    } else {
-                                        xEmbedScript();
-                                    }
-                                } catch (e) {
-                                    xLogError(e); throw e;
-                                }
-                            </script>
+                            <div class="variant-item" data-variant="X3" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mamkqjlmpd2jeb@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X3
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X4" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk2-mamkqjlmqrmz5d@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X4
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X6" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk0-mamkqjlmtkrv83@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X6
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X7" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mamkqjlmuzcbbd@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X7
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X9" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbke-mamkqjlmxsh724@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X9
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X10" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbka-mamkr1cmouwbb9@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X10
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X12" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbke-mamkr1cmngbv98@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X12
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X14" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk7-mamkr1cmro17fd@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X14
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X15" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk5-mamkr1cmt2ln65@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X15
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X16" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbke-mamkr1cmuh63ff@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X16
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X17" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk4-mamkr1cmvvqjd3@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X17
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X18" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk9-mamkr1cmxaaz8e@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X18
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X20" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbkb-mamkr1cn03fve5@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X20
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X21" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mamkr1cn1i0bcb@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X21
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X22" data-image="https://down-id.img.susercontent.com/file/id-11134207-7rbk0-mamkrvhijuqz08@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X22
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="A30" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0t-mb9doqi1bl2j6f@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    A30
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="A27" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0m-mb9doqi1czmz04@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    A27
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X23" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0u-mc3bedc4akabde@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X23
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X24" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0l-mc3bedc4byur54@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X24
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X25" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0k-mc3bedc4ddf779@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X25
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X26" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0r-mc3bedc4erznf0@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X26
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X27" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0s-mc3bedc4g6k3b7@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X27
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X28" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0h-mc3bedc4hl4je2@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X28
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X29" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0g-mc3bedc4izoz53@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X29
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X30" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0t-mc3bedc4ke9f5e@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X30
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X31" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0n-mc3bedc4lstvc7@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X31
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X32" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0r-mc3bedc4n7ebab@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X32
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X36" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0r-mc3bedc4n7ebab@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X36
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X37" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0p-mc3bfzsevepl83@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X37
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X38" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0i-mcpt1hckn337f7@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X38
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X39" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0u-mcpt1hckohnn5d@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X39
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X40" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0m-mcpt1hckpw83ee@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X40
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X41" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0m-mcpt1hckrasjfe@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X41
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X42" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0k-mcpt1hckspczc5@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X42
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X43" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0o-mcpt1hcku3xf02@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X43
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X44" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0o-mcpt1hckvihv4a@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X44
+                                </button>
+                            </div>
+                            <div class="variant-item" data-variant="X45" data-image="https://down-id.img.susercontent.com/file/id-11134207-7ra0n-mcpt1hckwx2b47@resize_w450_nl.webp">
+                                <button class="px-3 py-1 bg-gray-100 hover:bg-blue-100 text-gray-800 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    X45
+                                </button>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- Features -->
-                    <div class="bg-white rounded-2xl shadow-xl p-6">
-                        <h3 class="text-lg font-bold mb-4">Keunggulan Produk</h3>
-                        <div class="space-y-3">
-                            <div class="flex items-center">
-                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
-                                <span class="text-sm">Material premium anti slip</span>
+                    
+                    <!-- Selected Variant Preview -->
+                    <div id="variant-preview" class="hidden mb-6 bg-blue-50 p-4 rounded-lg">
+                        <h4 class="text-sm font-semibold text-blue-800 mb-2">Varian yang dipilih: <span id="selected-variant" class="font-bold">T1</span></h4>
+                        <img id="variant-image" src="https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mab6k0q7fdgadc@resize_w450_nl.webp" 
+                             alt="Varian T1" class="w-32 h-32 object-cover rounded border border-blue-200">
+                    </div>
+                    
+                    <!-- Order Form -->
+                    <div class="mb-6">
+                        <div class="ooef">
+                            <form class="orderonline-embed-form" data-username="mila" data-product-slug="keset-kaki-antislip" data-product-id="68a233813b4b1bd97b0b9136" id="oo-embed-form-keset-kaki-antislip-4577" data-origin="orderonline">
+                                <div class="ooef-loader"><style>.ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}@keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}@-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}.ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}.ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}.ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}@-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}@keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}</style><div aria-live="polite" role="status"><div>Loading...</div></div></div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Deskripsi Produk:</h3>
+                        <p class="text-gray-600 mb-4">
+                            Keset kaki AntiSlip premium dengan kualitas terbaik. Dibuat dari bahan berkualitas tinggi yang tahan lama dan nyaman digunakan. 
+                            Desain anti slip membuat keset ini aman digunakan di berbagai permukaan lantai.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check-circle text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Anti Slip</h4>
+                                    <p class="text-sm text-gray-600">Desain khusus untuk mencegah tergelincir</p>
+                                </div>
                             </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
-                                <span class="text-sm">Tahan air dan noda</span>
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check-circle text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Tahan Lama</h4>
+                                    <p class="text-sm text-gray-600">Bahan berkualitas tinggi</p>
+                                </div>
                             </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
-                                <span class="text-sm">Mudah dibersihkan</span>
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check-circle text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Mudah Dibersihkan</h4>
+                                    <p class="text-sm text-gray-600">Cukup dicuci dengan air</p>
+                                </div>
                             </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
-                                <span class="text-sm">Ukuran 40x60cm - 45x75cm</span>
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check-circle text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Nyaman</h4>
+                                    <p class="text-sm text-gray-600">Tekstur lembut di kaki</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="bg-white py-12">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center mb-8">Mengapa Memilih Keset Kami?</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="text-center p-6 hover-scale">
-                    <i class="fas fa-shield-alt text-5xl text-blue-600 mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2">Anti Slip</h3>
-                    <p class="text-gray-600">Teknologi anti slip terbaru untuk keamanan keluarga Anda</p>
+        
+        <!-- Product Reviews -->
+        <div class="bg-white rounded-lg shadow-md p-6 mt-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Ulasan Pelanggan</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border-b pb-4">
+                    <div class="flex items-center mb-2">
+                        <div class="flex items-center text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-600 text-sm">Budi Santoso - 2 minggu lalu</span>
+                    </div>
+                    <h3 class="font-medium text-gray-800 mb-1">Kualitas sangat bagus!</h3>
+                    <p class="text-gray-600">Kesetnya sangat nyaman dipakai, tidak licin dan bahannya tebal. Cocok untuk dipakai di depan kamar mandi.</p>
                 </div>
-                <div class="text-center p-6 hover-scale">
-                    <i class="fas fa-tint text-5xl text-blue-600 mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2">Water Resistant</h3>
-                    <p class="text-gray-600">Tahan terhadap air dan noda untuk kebersihan maksimal</p>
+                
+                <div class="border-b pb-4">
+                    <div class="flex items-center mb-2">
+                        <div class="flex items-center text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-gray-600 text-sm">Ani Wijaya - 1 bulan lalu</span>
+                    </div>
+                    <h3 class="font-medium text-gray-800 mb-1">Warnanya sesuai gambar</h3>
+                    <p class="text-gray-600">Saya pesan varian T5, warnanya persis seperti di foto. Bahannya juga lembut dan tidak mudah kotor.</p>
                 </div>
-                <div class="text-center p-6 hover-scale">
-                    <i class="fas fa-tools text-5xl text-blue-600 mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2">Easy Clean</h3>
-                    <p class="text-gray-600">Cukup sapu atau vacuum untuk membersihkan</p>
+                
+                <div class="border-b pb-4">
+                    <div class="flex items-center mb-2">
+                        <div class="flex items-center text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-600 text-sm">Rina Amelia - 3 minggu lalu</span>
+                    </div>
+                    <h3 class="font-medium text-gray-800 mb-1">Pengiriman cepat</h3>
+                    <p class="text-gray-600">Barang sampai dalam kondisi baik, packing rapi. Kesetnya sangat bagus dan harganya terjangkau untuk kualitas seperti ini.</p>
+                </div>
+                
+                <div class="border-b pb-4">
+                    <div class="flex items-center mb-2">
+                        <div class="flex items-center text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-gray-600 text-sm">Doni Pratama - 2 bulan lalu</span>
+                    </div>
+                    <h3 class="font-medium text-gray-800 mb-1">Cocok untuk lantai keramik</h3>
+                    <p class="text-gray-600">Tidak licin meski lantai keramik basah. Desainnya juga bagus, membuat rumah terlihat lebih rapi.</p>
                 </div>
             </div>
+            
+            <button class="mt-6 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition duration-300">
+                Lihat Semua Ulasan
+            </button>
         </div>
-    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">KesetKakiShop</h3>
+                    <p class="text-gray-400">Menyediakan berbagai macam keset kaki berkualitas tinggi dengan harga terjangkau.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Tautan Cepat</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Beranda</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Produk</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tentang Kami</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Bantuan</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Cara Pesan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Pengiriman</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Pembayaran</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Hubungi Kami</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">Jl. Contoh No. 123, Jakarta</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">0812-3456-7890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">info@kesetkakishop.com</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 KesetKakiShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
     <script>
-        // Change main image
-        function changeImage(src) {
-            const mainImage = document.getElementById('mainImage');
-            mainImage.classList.remove('fade-in');
-            setTimeout(() => {
-                mainImage.src = src;
-                mainImage.classList.add('fade-in');
-            }, 50);
-        }
-
-        // Select variant
-        function selectVariant(variant, element) {
-            // Remove active class from all buttons
-            document.querySelectorAll('.variant-btn').forEach(btn => {
-                btn.classList.remove('border-blue-500', 'variant-active');
+        // Change main image when thumbnail is clicked
+        function changeMainImage(element) {
+            const mainImage = document.getElementById('main-image');
+            mainImage.src = element.src;
+            
+            // Update active state
+            document.querySelectorAll('.gallery-thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
             });
-            
-            // Add active class to clicked button
-            element.classList.add('border-blue-500', 'variant-active');
-            
-            // Update selected variant display
-            const variantMap = {
-                'T1': { name: 'T1 - Modern Brown', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mab6k0q7fdgadc@resize_w450_nl.webp' },
-                'T2': { name: 'T2 - Classic Black', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mab6k0q7gs0qca@resize_w450_nl.webp' },
-                'T3': { name: 'T3 - Earth Tone', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk2-mab6k0q7i6l614@resize_w450_nl.webp' },
-                'X1': { name: 'X1 - Elegant Gray', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk0-mamkqjlmmjxn02@resize_w450_nl.webp' },
-                'X2': { name: 'X2 - Premium Blue', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk1-mamkqjlmnyi3f8@resize_w450_nl.webp' },
-                'X3': { name: 'X3 - Luxury Gold', img: 'https://down-id.img.susercontent.com/file/id-11134207-7rbk6-mamkqjlmpd2jeb@resize_w450_nl.webp' }
-            };
-            
-            if (variantMap[variant]) {
-                document.getElementById('variantName').textContent = variantMap[variant].name;
-                document.getElementById('variantImage').src = variantMap[variant].img;
-            }
+            element.classList.add('active');
         }
-
-        // Show all variants
-        function showAllVariants() {
-            alert('Semua varian tersedia! Silahkan scroll ke bawah untuk melihat lebih banyak pilihan desain.');
-        }
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            // Set initial active variant
-            const firstVariant = document.querySelector('.variant-btn');
-            if (firstVariant) {
-                firstVariant.classList.add('border-blue-500');
-            }
+        
+        // Variant selection
+        document.querySelectorAll('.variant-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const variant = this.getAttribute('data-variant');
+                const imageUrl = this.getAttribute('data-image');
+                
+                // Update selected variant display
+                document.getElementById('selected-variant').textContent = variant;
+                document.getElementById('variant-image').src = imageUrl;
+                
+                // Show variant preview
+                document.getElementById('variant-preview').classList.remove('hidden');
+                
+                // Update active state
+                document.querySelectorAll('.variant-item button').forEach(btn => {
+                    btn.classList.remove('bg-blue-100', 'border-blue-300', 'text-blue-800');
+                });
+                
+                this.querySelector('button').classList.add('bg-blue-100', 'border-blue-300', 'text-blue-800');
+            });
         });
+        
+        // Initialize OrderOnline embed
+        if (typeof xLogError != 'function') {
+            var xLogError = function (error) {
+                var req = new XMLHttpRequest();
+                var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
+                var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                req.open('POST', 'https://api.orderonline.id/log', true);
+                req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                req.send(params);
+            };
+        }
+        
+        try {
+            if (typeof xEmbedScript != 'function') {
+                var xEmbedScript = function () {
+                    !function(w, d, e, v, id, t, s) {
+                        if (d.getElementById(id)) return;
+                        t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                        s = d.getElementsByTagName(e)[0];
+                        s.parentNode.insertBefore(t, s);
+                    }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
+                };
+            }
+            
+            if (typeof xEmbedInit != 'function') {
+                var xEmbedInit = function (w, n) {
+                    if (w.ooe) return;
+                    n = w.ooe = function() {
+                        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                    };
+                    if (!w._ooe) w._ooe = n;
+                    n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
+                };
+            }
+            
+            xEmbedInit(window);
+            ooe('setup', 'redirect', 'https://mila.orderonline.id');
+            ooe('init', '5f1a7b8fa9bf807da24d83bb', '68a233813b4b1bd97b0b9136', '68a233813b4b1bd97b0b9137', 'oo-embed-form-keset-kaki-antislip-4577', {"mode":"popup","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":true,"triggerGtm":true});
+            
+            if (!window.jQuery) {
+                !function(w, d, e, v, id, t, s) {
+                    if (d.getElementById(id)) return;
+                    t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                    t.addEventListener('load', xEmbedScript);
+                    s = d.getElementsByTagName(e)[0];
+                    s.parentNode.insertBefore(t, s);
+                }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+            } else {
+                xEmbedScript();
+            }
+        } catch (e) {
+            xLogError(e);
+            throw e;
+        }
     </script>
 </body>
 </html>
